@@ -116,22 +116,33 @@ final class timeslot_notification_test extends advanced_testcase {
         $this->setUser($this->observee);
 
         // Create notification.
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifys = \mod_observation\timeslot_manager::get_users_notifications($this->instance->id, $this->observee->id);
         $this->assertEquals(1, count($notifys));
 
         // Delete notification.
-        \mod_observation\timeslot_manager::delete_notification($this->instance->id, $this->observee->id,
-            array_values($notifys)[0]->notification_id);
+        \mod_observation\timeslot_manager::delete_notification(
+            $this->instance->id,
+            $this->observee->id,
+            array_values($notifys)[0]->notification_id
+        );
 
         $notifys = \mod_observation\timeslot_manager::get_users_notifications($this->instance->id, $this->observee->id);
         $this->assertEquals(0, count($notifys));
 
         // Create a different notification.
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot2id, $this->observee2->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot2id,
+            $this->observee2->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifys = \mod_observation\timeslot_manager::get_users_notifications($this->instance->id, $this->observee2->id);
         $this->assertEquals(1, count($notifys));
@@ -150,15 +161,22 @@ final class timeslot_notification_test extends advanced_testcase {
         $this->setUser($this->observee);
 
         // Create notification for observee 1.
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
         $notifys = \mod_observation\timeslot_manager::get_users_notifications($this->instance->id, $this->observee->id);
         $this->assertEquals(1, count($notifys));
 
         // Try and delete as observee 2 (not allowed).
         $this->expectException('moodle_exception');
-        \mod_observation\timeslot_manager::delete_notification($this->instance->id, $this->observee2->id,
-            array_values($notifys)[0]->notification_id);
+        \mod_observation\timeslot_manager::delete_notification(
+            $this->instance->id,
+            $this->observee2->id,
+            array_values($notifys)[0]->notification_id
+        );
     }
 
     /**
@@ -169,13 +187,21 @@ final class timeslot_notification_test extends advanced_testcase {
 
         // Create the allowed number.
         for ($i = 0; $i < \mod_observation\timeslot_manager::MAX_NOTIFICATIONS; $i++) {
-            \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-                (object) self::NOTIFY_DATA);
+            \mod_observation\timeslot_manager::create_notification(
+                $this->instance->id,
+                $this->slot1id,
+                $this->observee->id,
+                (object) self::NOTIFY_DATA
+            );
         }
 
         // Try and create 1 more (will not create more, but no exception should be thrown).
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifys = \mod_observation\timeslot_manager::get_users_notifications($this->instance->id, $this->observee->id);
         $this->assertEquals(\mod_observation\timeslot_manager::MAX_NOTIFICATIONS, count($notifys));
@@ -190,7 +216,7 @@ final class timeslot_notification_test extends advanced_testcase {
             [],
             true,
             -10,
-            new \StdClass,
+            new \StdClass(),
             0.5,
         ];
 
@@ -199,8 +225,12 @@ final class timeslot_notification_test extends advanced_testcase {
                 $data = (object) self::NOTIFY_DATA;
                 $data->interval_amount = $var;
 
-                \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id,
-                    $this->observee->id, $data);
+                \mod_observation\timeslot_manager::create_notification(
+                    $this->instance->id,
+                    $this->slot1id,
+                    $this->observee->id,
+                    $data
+                );
                 $this->fail('No exception thrown for variable type "' . gettype($var) . '".');
             } catch (\coding_exception $expected) {
                 // Moodle codechecker doesn't like empty catch statements.
@@ -218,7 +248,7 @@ final class timeslot_notification_test extends advanced_testcase {
             [],
             true,
             -10,
-            new \StdClass,
+            new \StdClass(),
             0.5,
         ];
 
@@ -227,8 +257,12 @@ final class timeslot_notification_test extends advanced_testcase {
                 $data = (object) self::NOTIFY_DATA;
                 $data->interval_multiplier = $var;
 
-                \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id,
-                    $this->observee->id, $data);
+                \mod_observation\timeslot_manager::create_notification(
+                    $this->instance->id,
+                    $this->slot1id,
+                    $this->observee->id,
+                    $data
+                );
                 $this->fail('No exception thrown for variable type "' . gettype($var) . '".');
             } catch (\coding_exception $expected) {
                 // Moodle codechecker doesn't like empty catch statements.
@@ -250,8 +284,12 @@ final class timeslot_notification_test extends advanced_testcase {
 
         // Create notification.
         $this->setUser($this->observee);
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifications = \mod_observation\timeslot_manager::get_users_notifications($obid, $this->observee->id);
         $this->assertEquals(1, count($notifications));
@@ -274,8 +312,12 @@ final class timeslot_notification_test extends advanced_testcase {
 
         // Create notification.
         $this->setUser($this->observee);
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifications = \mod_observation\timeslot_manager::get_users_notifications($obid, $this->observee->id);
         $this->assertEquals(1, count($notifications));
@@ -298,8 +340,12 @@ final class timeslot_notification_test extends advanced_testcase {
 
         // Create notification.
         $this->setUser($this->observee);
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $notifications = \mod_observation\timeslot_manager::get_users_notifications($obid, $this->observee->id);
         $this->assertEquals(1, count($notifications));
@@ -321,8 +367,12 @@ final class timeslot_notification_test extends advanced_testcase {
 
         // Create notification.
         $this->setUser($this->observee);
-        \mod_observation\timeslot_manager::create_notification($this->instance->id, $this->slot1id, $this->observee->id,
-            (object) self::NOTIFY_DATA);
+        \mod_observation\timeslot_manager::create_notification(
+            $this->instance->id,
+            $this->slot1id,
+            $this->observee->id,
+            (object) self::NOTIFY_DATA
+        );
 
         $this->assertEquals(1, $DB->count_records('observation_notifications'));
 

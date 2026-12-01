@@ -23,13 +23,13 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $action = optional_param('action', null, PARAM_TEXT);
 $notifyid = optional_param('notifyid', null, PARAM_INT);
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 $pageurl = new moodle_url('/mod/observation/timeslotnotifications.php', ['id' => $id]);
 
 // Check permissions.
@@ -37,7 +37,6 @@ require_login($course, true, $cm);
 
 // Check for actions in URL params.
 if (!empty($action)) {
-
     if (empty($notifyid)) {
         throw new \moodle_exception('missingparam', 'error', null, $a = 'notifyid');
     }
@@ -72,7 +71,7 @@ if ($fromform = $notificationeditor->get_data()) {
 
 // Render page.
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading($observation->name, 2);

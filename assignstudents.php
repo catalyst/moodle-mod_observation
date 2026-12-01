@@ -25,14 +25,14 @@
 
 use mod_observation\timeslot_manager;
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $mode = required_param('mode', PARAM_TEXT); // Editor mode - currently only 'randomassign' is supported.
 $confirm = optional_param('confirm', null, PARAM_BOOL);
 $pageurl = new moodle_url('/mod/observation/assignstudents.php', ['id' => $id, 'mode' => $mode]);
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Ensure mode is correct.
 if ($mode !== 'randomassign') {
@@ -40,7 +40,8 @@ if ($mode !== 'randomassign') {
         'invalidqueryparam',
         'error',
         null,
-        $a = ['expected' => 'mode to be \'randomassign\'', 'actual' => $mode]);
+        $a = ['expected' => 'mode to be \'randomassign\'', 'actual' => $mode]
+    );
 }
 
 require_login($course, true, $cm);
@@ -51,8 +52,11 @@ $pageoutput = '';
 if ($mode === 'randomassign') {
     // If no confirmation yet, display confirmation dialog.
     if ($confirm === null) {
-        $pageoutput = $OUTPUT->confirm(get_string('confirmrandomlyassign', 'observation'),
-            new moodle_url($pageurl, ['confirm' => true]), new moodle_url($pageurl, ['confirm' => false]));
+        $pageoutput = $OUTPUT->confirm(
+            get_string('confirmrandomlyassign', 'observation'),
+            new moodle_url($pageurl, ['confirm' => true]),
+            new moodle_url($pageurl, ['confirm' => false])
+        );
     }
 
     // Accepted confirmation.
@@ -83,7 +87,7 @@ if ($mode === 'randomassign') {
 
 // Output page if no redirects.
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $pageoutput;

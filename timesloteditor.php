@@ -23,7 +23,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $mode = required_param('mode', PARAM_TEXT); // Editor mode 'new' or 'edit'.
@@ -37,7 +37,8 @@ if (!in_array($mode, $validmodes)) {
         'invalidqueryparam',
         'error',
         null,
-        $a = ['expected' => 'mode to be \'new\' or \'edit\'', 'actual' => $mode]);
+        $a = ['expected' => 'mode to be \'new\' or \'edit\'', 'actual' => $mode]
+    );
 }
 
 // Ensure slotID is given if mode is 'edit'.
@@ -45,7 +46,7 @@ if ($mode === 'edit' && $slotid === null) {
     throw new moodle_exception('missingparam', 'error', null, $a = 'slotid');
 }
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -76,8 +77,12 @@ if ($fromform = $sloteditorform->get_data()) {
 
     // Preview interval button pressed.
     if (!empty($fromform->preview_submit)) {
-        $previewslots = \mod_observation\timeslot_manager::generate_interval_timeslots($dbdata,
-            $fromform->interval_amount, $fromform->interval_multiplier, $fromform->interval_end);
+        $previewslots = \mod_observation\timeslot_manager::generate_interval_timeslots(
+            $dbdata,
+            $fromform->interval_amount,
+            $fromform->interval_multiplier,
+            $fromform->interval_end
+        );
         $formprefill['preview_interval'] = \mod_observation\timeslot_manager::generate_preview($previewslots);
         $sloteditorform->set_data($formprefill);
     }
@@ -85,7 +90,6 @@ if ($fromform = $sloteditorform->get_data()) {
      // Submit button pressed.
     if (!empty($fromform->submit_form)) {
         if ($fromform->mode === "new") {
-
             // Interval or single ?
             if ($fromform->enable_interval === "1") {
                 \mod_observation\timeslot_manager::create_timeslots_by_interval($fromform);

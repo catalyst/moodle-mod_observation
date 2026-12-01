@@ -26,7 +26,7 @@
 namespace mod_observation\form;
 
 defined('MOODLE_INTERNAL') || die;
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 /**
  * Creates a moodle_form to edit time slots.
@@ -37,7 +37,6 @@ require_once($CFG->libdir.'/formslib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timesloteditor extends \moodleform {
-
     /**
      * Defines the time slot form
      */

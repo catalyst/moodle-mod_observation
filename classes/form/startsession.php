@@ -26,7 +26,7 @@
 namespace mod_observation\form;
 
 defined('MOODLE_INTERNAL') || die;
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 /**
  * Creates a moodle_form to start an observation session.

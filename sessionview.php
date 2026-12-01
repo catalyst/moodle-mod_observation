@@ -23,7 +23,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT);
 $action = optional_param('action', null, PARAM_TEXT);
@@ -31,7 +31,7 @@ $slotid = optional_param('slotid', null, PARAM_INT);
 $interval = optional_param('interval', null, PARAM_INT);
 $intervalmultiplier = optional_param('period', null, PARAM_INT);
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -90,7 +90,7 @@ if ($fromform = $startsessionform->get_data()) {
 }
 
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('observationsessions', 'observation'), 2);
@@ -101,8 +101,13 @@ $upcomingfilterform->display();
 
 // If there are URL args from the filter form, calculate the filter amount to pass to the table.
 $filter = $filterenabled ? $interval * $intervalmultiplier : 0;
-echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table($observation->id, $pageurl,
-\mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_UPCOMING, $USER->id, $filter);
+echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table(
+    $observation->id,
+    $pageurl,
+    \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_UPCOMING,
+    $USER->id,
+    $filter
+);
 
 // Start new session form block.
 $startsessionform->display();
