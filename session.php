@@ -34,7 +34,7 @@ $confirmsubmit = optional_param('confirmsubmit', null, PARAM_BOOL);
 $mode = optional_param('mode', null, PARAM_TEXT);
 
 $obid = $sessiondata['obid'];
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -207,7 +207,6 @@ if ($markingform->no_submit_button_pressed()) {
 
     // Submit observation button pressed.
     if (isset($fromform->submitobservation)) {
-
         // If no confirmation yet, display confirmation dialog.
         if ($confirmsubmit === null) {
             echo $OUTPUT->confirm(

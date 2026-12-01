@@ -37,7 +37,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pointmarking extends \moodleform {
-
     /**
      * Defines the point marking form
      */
@@ -55,14 +54,22 @@ class pointmarking extends \moodleform {
         $instext = $prefill['ins'];
         $insformat = (int) $prefill['ins_f'];
 
-        $mform->addElement('static', 'instructions', get_string('gradinginstructions', 'observation'),
-            format_text($instext, $insformat));
+        $mform->addElement(
+            'static',
+            'instructions',
+            get_string('gradinginstructions', 'observation'),
+            format_text($instext, $insformat)
+        );
 
-        switch($prefill['res_type']) {
+        switch ($prefill['res_type']) {
             // Text input type.
             case \mod_observation\observation_manager::INPUT_TEXT:
-                $mform->addElement('textarea', 'response', get_string('textinputtype', 'observation'),
-                    ['rows' => 3, 'cols' => 100]);
+                $mform->addElement(
+                    'textarea',
+                    'response',
+                    get_string('textinputtype', 'observation'),
+                    ['rows' => 3, 'cols' => 100]
+                );
                 $mform->setType('response', PARAM_TEXT);
                 $mform->addRule('response', get_string('required', 'observation'), 'required', null, 'client');
                 break;
@@ -78,9 +85,14 @@ class pointmarking extends \moodleform {
             case \mod_observation\observation_manager::INPUT_EVIDENCE:
                 // Image upload here.
                 $maxbytes = $prefill['file_size'];
-                $mform->addElement('filemanager', 'response', get_string('evidenceupload', 'observation'), null,
+                $mform->addElement(
+                    'filemanager',
+                    'response',
+                    get_string('evidenceupload', 'observation'),
+                    null,
                     ['subdirs' => 0, 'maxbytes' => $maxbytes, 'areamaxbytes' => $maxbytes, 'maxfiles' => 1,
-                          'accepted_types' => 'audio,video,image,document']);
+                    'accepted_types' => 'audio,video,image,document']
+                );
                 $mform->setType('response', PARAM_INT);
                 $mform->addRule('response', get_string('required', 'observation'), 'required', null, 'client');
                 break;

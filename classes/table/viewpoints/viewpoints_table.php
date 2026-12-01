@@ -37,8 +37,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class viewpoints_table extends \table_sql implements \renderable {
-
-
     /** @var context\system System context. */
     protected $context = 0;
 
@@ -100,21 +98,33 @@ class viewpoints_table extends \table_sql implements \renderable {
      */
     public function col_action($row) {
         // Add action buttons.
-        $htmlout = \mod_observation\table\common::action_button(new \moodle_url($this->baseurl, ['id' => $row->obs_id,
+        $htmlout = \mod_observation\table\common::action_button(
+            new \moodle_url($this->baseurl, ['id' => $row->obs_id,
             'pointid' => $row->id, 'action' => 'edit', 'sesskey' => sesskey()]),
-            get_string('edit', 'observation'), 'btn-secondary');
+            get_string('edit', 'observation'),
+            'btn-secondary'
+        );
 
-        $htmlout .= \mod_observation\table\common::action_button(new \moodle_url($this->baseurl, ['id' => $row->obs_id,
+        $htmlout .= \mod_observation\table\common::action_button(
+            new \moodle_url($this->baseurl, ['id' => $row->obs_id,
             'pointid' => $row->id, 'action' => 'delete', 'sesskey' => sesskey()]),
-            get_string('delete', 'observation'), 'btn-secondary');
+            get_string('delete', 'observation'),
+            'btn-secondary'
+        );
 
-        $htmlout .= \mod_observation\table\common::action_button(new \moodle_url($this->baseurl, ['id' => $row->obs_id,
+        $htmlout .= \mod_observation\table\common::action_button(
+            new \moodle_url($this->baseurl, ['id' => $row->obs_id,
             'pointid' => $row->id, 'action' => 'moveup', 'sesskey' => sesskey()]),
-            get_string('moveup', 'observation'), 'btn-secondary');
+            get_string('moveup', 'observation'),
+            'btn-secondary'
+        );
 
-        $htmlout .= \mod_observation\table\common::action_button(new \moodle_url($this->baseurl, ['id' => $row->obs_id,
+        $htmlout .= \mod_observation\table\common::action_button(
+            new \moodle_url($this->baseurl, ['id' => $row->obs_id,
             'pointid' => $row->id, 'action' => 'movedown', 'sesskey' => sesskey()]),
-            get_string('movedown', 'observation'), 'btn-secondary');
+            get_string('movedown', 'observation'),
+            'btn-secondary'
+        );
 
         return $htmlout;
     }

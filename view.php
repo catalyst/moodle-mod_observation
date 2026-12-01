@@ -23,24 +23,24 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = optional_param('id', null, PARAM_INT);// Course module ID.
 $observationid = optional_param('obid', null, PARAM_INT);// Observation instance ID.
 
 // Needs at least one of the two optional parameters.
-if (empty($id) && empty($observationid) ) {
+if (empty($id) && empty($observationid)) {
     throw new moodle_exception('missingparameter');
 }
 
 // Access via observation instance id.
-if (!empty($observationid) ) {
-    list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
+if (!empty($observationid)) {
+    [$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 }
 
 // Access via course module id.
 if (!empty($id)) {
-    list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_cmid($id);
+    [$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_cmid($id);
 }
 
 require_login($course, true, $cm);

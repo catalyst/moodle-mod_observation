@@ -23,7 +23,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $slotid = optional_param('slotid', null, PARAM_INT); // Time slot ID.
@@ -32,7 +32,7 @@ $action = optional_param('action', null, PARAM_TEXT); // Action.
 $calmonth = optional_param('calmonth', (int)date('m'), PARAM_INT); // Signup calendar month.
 $calyear = optional_param('calyear', (int)date('Y'), PARAM_INT); // Signup calendar year.
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -64,7 +64,8 @@ if ($action !== null) {
                 'invalidqueryparam',
                 'error',
                 null,
-                ['expected' => "'join', 'unenrol'", 'actual' => $action]);
+                ['expected' => "'join', 'unenrol'", 'actual' => $action]
+            );
     }
 
     // Redirect back to this page but without params after running action to avoid weird errors if user refreshes page.
@@ -74,7 +75,7 @@ if ($action !== null) {
 // Render page.
 $pageurl = new moodle_url('/mod/observation/timeslotjoining.php', ['id' => $id]);
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('selectingslot', 'observation'), 2);
@@ -89,21 +90,36 @@ if ($signedupslot === false) {
     echo $OUTPUT->container_end();
 
     echo $OUTPUT->heading(get_string('currenttimeslots', 'observation'), 3);
-    echo \mod_observation\table\timeslots\timeslots_display::timeslots_table($observation->id, $pageurl,
-    \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_SIGNUP);
+    echo \mod_observation\table\timeslots\timeslots_display::timeslots_table(
+        $observation->id,
+        $pageurl,
+        \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_SIGNUP
+    );
 
     // Calendar signup view.
-    echo \mod_observation\calendar_signup::calendar_signup_view($observation->id,
-        get_string('calendarsignup', 'observation'), $calmonth, $calyear, $pageurl);
+    echo \mod_observation\calendar_signup::calendar_signup_view(
+        $observation->id,
+        get_string('calendarsignup', 'observation'),
+        $calmonth,
+        $calyear,
+        $pageurl
+    );
 } else {
     // Already signed up - show details.
     echo $OUTPUT->heading(get_string('yourtimeslot', 'observation'), 3);
-    echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table($observation->id, $pageurl,
-    \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_OBSERVEE_REGISTERED, $USER->id);
+    echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table(
+        $observation->id,
+        $pageurl,
+        \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_OBSERVEE_REGISTERED,
+        $USER->id
+    );
 
     echo $OUTPUT->heading(get_string('timeslotnotifications', 'observation'), 3);
-    echo $OUTPUT->single_button(new moodle_url('/mod/observation/timeslotnotifications.php', ['id' => $id]),
-        get_string('setuptimeslotnotifications', 'observation'), 'GET');
+    echo $OUTPUT->single_button(
+        new moodle_url('/mod/observation/timeslotnotifications.php', ['id' => $id]),
+        get_string('setuptimeslotnotifications', 'observation'),
+        'GET'
+    );
 }
 
 // Moodle footer.

@@ -34,7 +34,6 @@ namespace mod_observation\table\timeslots;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timeslots_display {
-
     /**
      * Display mode with editing buttons
      * @param const int
@@ -106,8 +105,13 @@ class timeslots_display {
      * @param int $userid ID of the user who is an observer for a given timeslot
      * @param int $timefilter filter for the start time column, if 0 no filter is applied. Positive integers only.
      */
-    public static function assigned_timeslots_table(int $observationid, \moodle_url $callbackurl, int $displaymode, int $userid,
-        int $timefilter = 0) {
+    public static function assigned_timeslots_table(
+        int $observationid,
+        \moodle_url $callbackurl,
+        int $displaymode,
+        int $userid,
+        int $timefilter = 0
+    ) {
 
         $table = new \mod_observation\table\timeslots\timeslots_table('slotviewtable', $callbackurl, $displaymode);
 

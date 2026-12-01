@@ -31,7 +31,6 @@ require_once($CFG->dirroot . '/mod/observation/backup/moodle2/restore_observatio
  * Task to restore observation activity
  */
 class restore_observation_activity_task extends restore_activity_task {
-
     /**
      * Define (add) particular settings this activity can have
      */

@@ -37,7 +37,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notifications_table extends \table_sql implements \renderable {
-
     /**
      * Constructs the table and defines how the data from the SQL query is displayed
      * @param string $uniqueid ID that uniquely identifies this element on the HTML page
@@ -85,6 +84,9 @@ class notifications_table extends \table_sql implements \renderable {
     public function col_actions($row) {
         return \mod_observation\table\common::action_button(
             new \moodle_url($this->baseurl, ['action' => 'delete', 'notifyid' => $row->id,
-            'sesskey' => sesskey()]), get_string('delete'), 'btn-secondary');
+            'sesskey' => sesskey()]),
+            get_string('delete'),
+            'btn-secondary'
+        );
     }
 }

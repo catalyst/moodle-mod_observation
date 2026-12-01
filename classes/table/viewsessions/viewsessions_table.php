@@ -37,7 +37,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class viewsessions_table extends \table_sql implements \renderable {
-
     /** @var context\system System context. */
     protected $context = 0;
 
@@ -130,13 +129,15 @@ class viewsessions_table extends \table_sql implements \renderable {
             $htmlout .= \mod_observation\table\common::action_button(
                 new \moodle_url('/mod/observation/sessionsummary.php', ['sessionid' => $row->id, 'mode' => 'viewing']),
                 get_string('viewsummary', 'observation'),
-                'btn-info');
+                'btn-info'
+            );
 
             // Re-open button.
             $htmlout .= \mod_observation\table\common::action_button(
                 new \moodle_url('/mod/observation/session.php', ['sessionid' => $row->id]),
                 get_string('reopen', 'observation'),
-                'btn-secondary');
+                'btn-secondary'
+            );
         }
 
         if ($row->state === \mod_observation\session_manager::SESSION_INPROGRESS) {
@@ -144,7 +145,8 @@ class viewsessions_table extends \table_sql implements \renderable {
             $htmlout .= \mod_observation\table\common::action_button(
                 new \moodle_url('/mod/observation/session.php', ['sessionid' => $row->id]),
                 get_string('resume', 'observation'),
-                'btn-primary');
+                'btn-primary'
+            );
         }
 
         return $htmlout;

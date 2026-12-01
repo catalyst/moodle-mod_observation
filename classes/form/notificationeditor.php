@@ -26,7 +26,7 @@
 namespace mod_observation\form;
 
 defined('MOODLE_INTERNAL') || die;
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 /**
  * Creates a moodle_form to create notifications for observation timeslots.
@@ -48,9 +48,9 @@ class notificationeditor extends \moodleform {
         $mform->addElement('header', 'notificationheader', get_string('createnotification', 'observation'));
 
         $options = [
-            MINSECS => get_string('minutes').' '.get_string('before', 'observation'),
-            HOURSECS => get_string('hours').' '.get_string('before', 'observation'),
-            DAYSECS => get_string('days').' '.get_string('before', 'observation'),
+            MINSECS => get_string('minutes') . ' ' . get_string('before', 'observation'),
+            HOURSECS => get_string('hours') . ' ' . get_string('before', 'observation'),
+            DAYSECS => get_string('days') . ' ' . get_string('before', 'observation'),
         ];
 
         // Change the button text depending on if the filter is enabled.

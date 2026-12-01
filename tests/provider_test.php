@@ -366,7 +366,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         // Export the user data for this user.
         $cmcontext = \context_module::instance($this->instance->cmid);
         $writer = writer::with_context($cmcontext);
-        $contextlist = new approved_contextlist($this->observee, 'mod_observation' , [$cmcontext->id]);
+        $contextlist = new approved_contextlist($this->observee, 'mod_observation', [$cmcontext->id]);
 
         $this->assertCount(1, $contextlist);
         $this->assertFalse($writer->has_any_data());

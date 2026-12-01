@@ -251,7 +251,3 @@ $string['createnew'] = 'Create new';
 $string['observationpoints'] = 'Observation points';
 $string['wednesday'] = 'Wednesday';
 $string['yourtimeslot'] = 'Your time slot';
-
-
-
-

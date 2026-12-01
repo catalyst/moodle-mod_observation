@@ -29,7 +29,6 @@ use advanced_testcase;
  * @covers \mod_observation\observation_manager
  */
 final class observation_session_test extends advanced_testcase {
-
     /** @var object observation instance */
     private $instance;
 

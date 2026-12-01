@@ -23,10 +23,10 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -34,7 +34,7 @@ require_login($course, true, $cm);
 // Render page.
 $pageurl = new moodle_url('/mod/observation/observee.php', ['id' => $id]);
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading($observation->name, 2);
@@ -46,7 +46,10 @@ echo $OUTPUT->single_button(
 );
 echo $OUTPUT->box_end();
 
-echo \mod_observation\instructions::observation_instructions(get_string('instructions', 'observation'),
-    $observation->observee_ins, $observation->observee_ins_f);
+echo \mod_observation\instructions::observation_instructions(
+    get_string('instructions', 'observation'),
+    $observation->observee_ins,
+    $observation->observee_ins_f
+);
 
 echo $OUTPUT->footer();

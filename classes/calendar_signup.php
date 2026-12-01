@@ -34,7 +34,6 @@ namespace mod_observation;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class calendar_signup {
-
     /**
      * Generates a calendar signup HTML block.
      * @param int $observationid ID of the observation instance
@@ -53,14 +52,14 @@ class calendar_signup {
         $daysinmonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
 
         // Padding is the day of week number (e.g. monday = 1) for the first day of the month & year.
-        $startpad = (int) date("w", date(strtotime($year.'-'.$month.'-01'))) - 1;
+        $startpad = (int) date("w", date(strtotime($year . '-' . $month . '-01'))) - 1;
 
         // Create array for every day of month.
         $totaldays = $daysinmonth + $startpad;
         $monthdays = array_fill(0, $totaldays, []);
 
         // Map an object to every day of the month.
-        $monthdays = array_map(function($month, $i) use($startpad) {
+        $monthdays = array_map(function ($month, $i) use ($startpad) {
             // Don't show numbers for the padded section.
             $daynum = $i < $startpad ? "" : $i - $startpad + 1;
 
@@ -101,13 +100,21 @@ class calendar_signup {
         $prevmonth = $month === 1 ? 12 : $month - 1;
         $prevyear = $month === 1 ? $year - 1 : $year;
 
-        $nextmonthbtn = $OUTPUT->single_button(new \moodle_url($baseurl,
-            ['id' => $observationid, 'calmonth' => $nextmonth, 'calyear' => $nextyear, 'sesskey' => sesskey()]),
-            get_string('nextmonth', 'observation'));
+        $nextmonthbtn = $OUTPUT->single_button(
+            new \moodle_url(
+                $baseurl,
+                ['id' => $observationid, 'calmonth' => $nextmonth, 'calyear' => $nextyear, 'sesskey' => sesskey()]
+            ),
+            get_string('nextmonth', 'observation')
+        );
 
-        $prevmonthbtn = $OUTPUT->single_button(new \moodle_url($baseurl,
-            ['id' => $observationid, 'calmonth' => $prevmonth, 'calyear' => $prevyear, 'sesskey' => sesskey()]),
-            get_string('prevmonth', 'observation'));
+        $prevmonthbtn = $OUTPUT->single_button(
+            new \moodle_url(
+                $baseurl,
+                ['id' => $observationid, 'calmonth' => $prevmonth, 'calyear' => $prevyear, 'sesskey' => sesskey()]
+            ),
+            get_string('prevmonth', 'observation')
+        );
 
         // Package data up to pass to template.
         $templatedata = (object) [

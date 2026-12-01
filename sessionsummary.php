@@ -23,7 +23,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 // Get data from the session ID.
 $sessionid = required_param('sessionid', PARAM_INT);
@@ -38,14 +38,14 @@ $mode = optional_param('mode', null, PARAM_TEXT);
 $isviewonly = $mode === 'viewing';
 
 $obid = $sessioninfo['obid'];
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
 
 // Check permissions.
 require_login($course, true, $cm);
 require_capability('mod/observation:performobservation', $PAGE->context);
 
 $grade = \mod_observation\session_manager::calculate_grade($sessionid);
-$gradeformatted = $grade['total'].'/'.$grade['max'];
+$gradeformatted = $grade['total'] . '/' . $grade['max'];
 $formprefill = [
     'gradecalculated' => $gradeformatted,
     'sessionid' => $sessionid,
@@ -63,12 +63,20 @@ if ($fromform = $submitform->get_data()) {
     $status = \mod_observation\session_manager::finish_session($sessionid);
 
     if ($status === true) {
-        redirect(new moodle_url('sessionview.php', ['id' => $obid]), get_string('sessioncomplete', 'observation'),
-            null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect(
+            new moodle_url('sessionview.php', ['id' => $obid]),
+            get_string('sessioncomplete', 'observation'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
     } else {
         // Error.
-        redirect(new moodle_url('sessionsummary.php', ['sessionid' => $sessionid]), $status,
-            null, \core\output\notification::NOTIFY_ERROR);
+        redirect(
+            new moodle_url('sessionsummary.php', ['sessionid' => $sessionid]),
+            $status,
+            null,
+            \core\output\notification::NOTIFY_ERROR
+        );
     }
 }
 
@@ -77,7 +85,7 @@ $observationpoints = (array)\mod_observation\observation_manager::get_points_and
 $incompletepoints = \mod_observation\session_manager::get_incomplete_points($sessionid);
 
 $PAGE->set_url(new moodle_url('/mod/observation/sessionsummary.php', ['sessionid' => $sessionid]));
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 
@@ -93,11 +101,15 @@ if (!empty($incompletepoints)) {
 echo $OUTPUT->container_start('mb-3 p-3 border border-secondary');
 echo $OUTPUT->heading(get_string('actions', 'observation'), 4);
 if (!$isviewonly) {
-    echo $OUTPUT->single_button(new moodle_url('session.php', ['sessionid' => $sessionid]),
-        get_string('returntosession', 'observation'));
+    echo $OUTPUT->single_button(
+        new moodle_url('session.php', ['sessionid' => $sessionid]),
+        get_string('returntosession', 'observation')
+    );
 } else {
-    echo $OUTPUT->single_button(new moodle_url('sessionview.php', ['id' => $obid]),
-        get_string('returntosessionlist', 'observation'));
+    echo $OUTPUT->single_button(
+        new moodle_url('sessionview.php', ['id' => $obid]),
+        get_string('returntosessionlist', 'observation')
+    );
 }
 echo $OUTPUT->container_end();
 

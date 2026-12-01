@@ -97,7 +97,8 @@ final class observation_point_test extends advanced_testcase {
         );
 
         $this->assertTrue(
-            \mod_observation\observation_manager::modify_observation_point($data));
+            \mod_observation\observation_manager::modify_observation_point($data)
+        );
 
         // Unset DB generated values to compare to the original data.
         $returndata = \mod_observation\observation_manager::get_observation_points($this->instance->id);
@@ -126,7 +127,8 @@ final class observation_point_test extends advanced_testcase {
 
         // Modify point.
         $this->assertTrue(
-            \mod_observation\observation_manager::modify_observation_point($editeddata));
+            \mod_observation\observation_manager::modify_observation_point($editeddata)
+        );
 
         // Re get data and confirm changed.
         $returndata = \mod_observation\observation_manager::get_observation_points($this->instance->id);
