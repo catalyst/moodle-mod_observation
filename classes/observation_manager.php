@@ -477,13 +477,15 @@ class observation_manager {
 
                 if (!empty($selectedfile)) {
                     // Set the response to html that allows the file to be viewed and downloaded.
-                    $item->response = '<img src="' . $data['link'] . '?preview=thumb"></img><br>' . $selectedfile->get_filename() . '<br>' .
-                    \html_writer::link($data['link'], get_string('opennewtab', 'observation'), ['target' => '_blank']) . '<br>' .
-                    \html_writer::link(
-                        $data['link'],
-                        get_string('download', 'observation'),
-                        ['target' => '_blank', 'download' => $selectedfile->get_filename()]
-                    );
+                    $item->response = '<img src="' . $data['link'] . '?preview=thumb"></img><br>'
+                        . $selectedfile->get_filename() . '<br>'
+                        . \html_writer::link($data['link'], get_string('opennewtab', 'observation'), ['target' => '_blank'])
+                        . '<br>'
+                        . \html_writer::link(
+                            $data['link'],
+                            get_string('download', 'observation'),
+                            ['target' => '_blank', 'download' => $selectedfile->get_filename()]
+                        );
                 }
             }
 

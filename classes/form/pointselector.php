@@ -47,7 +47,7 @@ class pointselector extends \moodleform {
 
         $mform->addElement('header', 'selector_header', get_string('selectpoint', 'observation'));
 
-        // TODO make this display the titles maybe along with the ID.
+        // Make this display the titles maybe along with the ID.
         $mform->addElement('select', 'pointid', get_string('observationpoint', 'observation'), $prefill['pointid_options']);
 
         $mform->addElement('hidden', 'sessionid', $prefill['sessionid']);
