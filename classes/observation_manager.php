@@ -34,7 +34,6 @@ namespace mod_observation;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class observation_manager {
-
     /**
      * @var int Observation point text input type.
      */
@@ -55,7 +54,7 @@ class observation_manager {
      */
     public static function get_observation_course_cm_from_cmid(int $cmid) {
         global $DB;
-        list($course, $cm) = get_course_and_cm_from_cmid($cmid, 'observation');
+        [$course, $cm] = get_course_and_cm_from_cmid($cmid, 'observation');
         $observationid = $cm->instance;
         if (!$observation = $DB->get_record('observation', ['id' => $observationid])) {
             throw new \moodle_exception('moduleinstancedoesnotexist');
@@ -73,7 +72,7 @@ class observation_manager {
         if (!$cm = get_coursemodule_from_instance('observation', $obid)) {
             throw new \moodle_exception('invalidcoursemodule');
         }
-        list($course, $cm) = get_course_and_cm_from_cmid($cm->id, 'observation');
+        [$course, $cm] = get_course_and_cm_from_cmid($cm->id, 'observation');
         if (!$observation = $DB->get_record('observation', ['id' => $obid])) {
             throw new \moodle_exception('moduleinstancedoesnotexist');
         }
@@ -189,7 +188,7 @@ class observation_manager {
      * @param string $sortby column to sort by
      * @return array array of database objects obtained from database
      */
-    public static function get_observation_points(int $observationid, string $sortby='list_order') {
+    public static function get_observation_points(int $observationid, string $sortby = 'list_order') {
         global $DB;
         return $DB->get_records('observation_points', ['obs_id' => $observationid], $sortby);
     }
@@ -266,7 +265,7 @@ class observation_manager {
         }
 
         // Ordering is valid, so get the points that are affected by this reordering.
-        $affectedpoints = array_filter($allpoints, function($elem) use($newordering, $direction, $targetpoint) {
+        $affectedpoints = array_filter($allpoints, function ($elem) use ($newordering, $direction, $targetpoint) {
             // Don't include the item being reordered.
             if ($elem->id === $targetpoint->id) {
                 return false;
@@ -287,22 +286,26 @@ class observation_manager {
         $transaction = $DB->start_delegated_transaction();
 
         // Give the target point the new ordering.
-        $DB->update_record('observation_points',
-        [
+        $DB->update_record(
+            'observation_points',
+            [
             'id' => $targetpoint->id,
             'list_order' => $newordering,
-        ]);
+            ]
+        );
 
         // Reduce the direction to a unit vector (e.g. 5 -> 1 and -5 -> -1).
         $reductionamount = intdiv($direction, abs($direction));
 
         // Apply reduction to all affected points.
-        array_map(function($e) use($DB, $reductionamount) {
-            $DB->update_record('observation_points',
-            [
+        array_map(function ($e) use ($DB, $reductionamount) {
+            $DB->update_record(
+                'observation_points',
+                [
                 'id' => $e->id,
                 'list_order' => $e->list_order - $reductionamount,
-            ]);
+                ]
+            );
         }, $affectedpoints);
 
         $transaction->allow_commit();
@@ -433,7 +436,7 @@ class observation_manager {
         $table = new \html_table();
         $table->head = ['Title', 'Response', 'Grade Given', 'Comment'];
 
-        $table->data = array_map(function($item) use ($sessionid) {
+        $table->data = array_map(function ($item) use ($sessionid) {
 
             if ($item->res_type == self::INPUT_EVIDENCE) {
                 // Get file area.
@@ -441,7 +444,7 @@ class observation_manager {
                 $record = $DB->get_record('observation', ['id' => $item->obs_id]);
                 $data = (array) $record;
 
-                list($observation, $course, $cm) =
+                [$observation, $course, $cm] =
                 \mod_observation\observation_manager::get_observation_course_cm_from_obid($item->obs_id);
                 $context = \context_module::instance($cm->id);
 
@@ -474,10 +477,15 @@ class observation_manager {
 
                 if (!empty($selectedfile)) {
                     // Set the response to html that allows the file to be viewed and downloaded.
-                    $item->response = '<img src="'.$data['link'].'?preview=thumb"></img><br>'.$selectedfile->get_filename().'<br>'.
-                    \html_writer::link($data['link'], get_string('opennewtab', 'observation'), ['target' => '_blank']).'<br>'.
-                    \html_writer::link($data['link'], get_string('download', 'observation'),
-                        ['target' => '_blank', 'download' => $selectedfile->get_filename()]);
+                    $item->response = '<img src="' . $data['link'] . '?preview=thumb"></img><br>'
+                        . $selectedfile->get_filename() . '<br>'
+                        . \html_writer::link($data['link'], get_string('opennewtab', 'observation'), ['target' => '_blank'])
+                        . '<br>'
+                        . \html_writer::link(
+                            $data['link'],
+                            get_string('download', 'observation'),
+                            ['target' => '_blank', 'download' => $selectedfile->get_filename()]
+                        );
                 }
             }
 

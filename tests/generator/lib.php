@@ -33,7 +33,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mod_observation_generator extends testing_module_generator {
-
     /**
      * Default timeslot test data
      */

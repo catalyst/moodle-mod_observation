@@ -138,7 +138,7 @@ function observation_delete_instance($id) {
  * @return mixed True is supports feature, else null.
  */
 function observation_supports($feature) {
-    switch($feature) {
+    switch ($feature) {
         case FEATURE_GRADE_HAS_GRADE:
             return true;
         case FEATURE_BACKUP_MOODLE2:
@@ -189,7 +189,7 @@ function mod_observation_core_calendar_is_event_visible(calendar_event $event) {
  * @param bool $forcedownload bool if download should be forced
  * @param array $options an array of options
  */
-function observation_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options=[]) {
+function observation_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
     // Ensure logged in to course.
     require_course_login($course->id);
 
@@ -200,7 +200,7 @@ function observation_pluginfile($course, $cm, $context, $filearea, $args, $force
         send_file_not_found();
     }
 
-    if (strpos($filearea, 'response') !== 0 ) {
+    if (strpos($filearea, 'response') !== 0) {
         send_file_not_found();
     }
 

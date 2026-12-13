@@ -39,7 +39,6 @@ require_once($CFG->dirroot . '/calendar/lib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timeslot_manager {
-
     /**
      * @var int Maximum number of notifications a user can create for themselves.
      */
@@ -78,7 +77,6 @@ class timeslot_manager {
             self::update_timeslot_calendar_events($data->obs_id, $slotid);
             return $slotid;
         } else {
-
             $dbreturn = $DB->update_record('observation_timeslots', $data);
             self::update_timeslot_calendar_events($data->obs_id, $data->id);
             return $dbreturn;
@@ -102,7 +100,7 @@ class timeslot_manager {
      * @param string $sortby column to sort by
      * @return array array of database objects obtained from database
      */
-    public static function get_time_slots(int $observationid, string $sortby='') {
+    public static function get_time_slots(int $observationid, string $sortby = '') {
         global $DB;
         return $DB->get_records('observation_timeslots', ['obs_id' => $observationid], $sortby);
     }
@@ -135,9 +133,8 @@ class timeslot_manager {
                 $event->delete();
             } catch (\Exception $e) {
                 // If the event cant be deleted for some reason.
-                echo 'Error deleting observer event: ',  $e->getMessage(), "\n";
+                echo 'Error deleting observer event: ', $e->getMessage(), "\n";
             }
-
         }
 
         if (isset($timeslot->observee_event_id)) {
@@ -146,7 +143,7 @@ class timeslot_manager {
                 $event->delete();
             } catch (\Exception $e) {
                 // If the event cant be deleted for some reason.
-                echo 'Error deleting observee event: ',  $e->getMessage(), "\n";
+                echo 'Error deleting observee event: ', $e->getMessage(), "\n";
             }
         }
 
@@ -168,15 +165,20 @@ class timeslot_manager {
         global $DB;
 
         $timeslot = self::get_existing_slot_data($observationid, $slotid);
-        list($observation, $c, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
+        [$observation, $c, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 
         // If observer is assigned to timeslot, update observer calendar entry for observer.
         if (isset($timeslot->observer_id)) {
             // If there is no event ID for the observer, create new.
             if (!isset($timeslot->observer_event_id)) {
-                $event = self::create_event($cm, $observation, $timeslot,
-                    $timeslot->observer_id, get_string('markingsession', 'observation', $observation->name),
-                    get_string('assignedmarkingsession', 'observation'));
+                $event = self::create_event(
+                    $cm,
+                    $observation,
+                    $timeslot,
+                    $timeslot->observer_id,
+                    get_string('markingsession', 'observation', $observation->name),
+                    get_string('assignedmarkingsession', 'observation')
+                );
 
                 $eventobj = \calendar_event::create($event, false);
                 if ($eventobj === false) {
@@ -188,9 +190,13 @@ class timeslot_manager {
             } else {
                 // Else event ID exists for observer, so update the details.
                 $event = \calendar_event::load($timeslot->observer_event_id);
-                $newdata = self::update_event($event, $timeslot,
-                    $timeslot->observer_id, get_string('markingsession', 'observation', $observation->name),
-                    get_string('assignedmarkingsession', 'observation'));
+                $newdata = self::update_event(
+                    $event,
+                    $timeslot,
+                    $timeslot->observer_id,
+                    get_string('markingsession', 'observation', $observation->name),
+                    get_string('assignedmarkingsession', 'observation')
+                );
                 $event->update($newdata, false);
             }
         }
@@ -199,9 +205,14 @@ class timeslot_manager {
         if (isset($timeslot->observee_id)) {
             // If there is no event ID for the observee, create new.
             if (!isset($timeslot->observee_event_id)) {
-                $event = self::create_event($cm, $observation, $timeslot,
-                    $timeslot->observee_id, get_string('observationsession', 'observation', $observation->name),
-                    get_string('assignedobservationsession', 'observation'));
+                $event = self::create_event(
+                    $cm,
+                    $observation,
+                    $timeslot,
+                    $timeslot->observee_id,
+                    get_string('observationsession', 'observation', $observation->name),
+                    get_string('assignedobservationsession', 'observation')
+                );
 
                 $eventobj = \calendar_event::create($event, false);
                 if ($eventobj === false) {
@@ -213,9 +224,13 @@ class timeslot_manager {
             } else {
                 // Else event ID exists for observee, so update the details.
                 $event = \calendar_event::load($timeslot->observee_event_id);
-                $newdata = self::update_event($event, $timeslot, $timeslot->observee_id,
+                $newdata = self::update_event(
+                    $event,
+                    $timeslot,
+                    $timeslot->observee_id,
                     get_string('observationsession', 'observation', $observation->name),
-                    get_string('assignedobservationsession', 'observation'));
+                    get_string('assignedobservationsession', 'observation')
+                );
                 $event->update($newdata, false);
             }
         }
@@ -291,7 +306,7 @@ class timeslot_manager {
 
         $transaction = $DB->start_delegated_transaction();
 
-        array_map(function($value) {
+        array_map(function ($value) {
             self::modify_time_slot($value);
         }, $intervalslots);
 
@@ -484,7 +499,7 @@ class timeslot_manager {
         global $DB;
         $user = $DB->get_record('user', ['id' => $userid]);
 
-        list($observation, $course, $cm) =
+        [$observation, $course, $cm] =
             \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 
         $contexturl =
@@ -521,7 +536,7 @@ class timeslot_manager {
         global $DB;
         $user = $DB->get_record('user', ['id' => $userid]);
 
-        list($observation, $course, $cm) =
+        [$observation, $course, $cm] =
             \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 
         $contexturl =
@@ -554,10 +569,10 @@ class timeslot_manager {
      * @param int $slotid ID of the timeslot
      * @param string $template Mustache template to render the data to
      */
-    public static function timeslot_html(int $observationid, int $slotid, string $template='mod_observation/confirm_message') {
+    public static function timeslot_html(int $observationid, int $slotid, string $template = 'mod_observation/confirm_message') {
         global $OUTPUT;
 
-        list($observation, $course, $cm) =
+        [$observation, $course, $cm] =
             \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 
         $slotdata = self::get_existing_slot_data($observationid, $slotid);
@@ -716,7 +731,7 @@ class timeslot_manager {
         $user = $DB->get_record('user', ['id' => $userid]);
         $sender = $DB->get_record('user', ['id' => $sendinguserid]);
 
-        list($observation, $course, $cm) =
+        [$observation, $course, $cm] =
             \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
 
         $contexturl =
@@ -753,7 +768,7 @@ class timeslot_manager {
     public static function randomly_assign_students(int $observationid) {
         global $DB;
 
-        list($obs, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
+        [$obs, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($observationid);
         $context = \context_course::instance($course->id);
 
         // Get everyone enrolled in this course.
@@ -802,7 +817,7 @@ class timeslot_manager {
         // Get all timeslots.
         $timeslots = self::get_time_slots($observationid, 'start_time');
 
-        $calendartimeslots = array_filter($timeslots, function($slot) use($month, $year) {
+        $calendartimeslots = array_filter($timeslots, function ($slot) use ($month, $year) {
             $timeslotmonth = date('n', $slot->start_time);
             $timeslotyear = date('Y', $slot->start_time);
 

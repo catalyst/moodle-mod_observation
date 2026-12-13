@@ -23,10 +23,10 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -35,7 +35,7 @@ require_capability('mod/observation:performobservation', $PAGE->context);
 // Render page.
 $pageurl = new moodle_url('/mod/observation/observer.php', ['id' => $id]);
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading($observation->name, 2);
@@ -67,7 +67,8 @@ echo $OUTPUT->container_end();
 echo \mod_observation\instructions::observation_instructions(
     get_string('instructions', 'observation'),
     $observation->observer_ins,
-    $observation->observer_ins_f);
+    $observation->observer_ins_f
+);
 
 // Start observation session block.
 if (has_capability('mod/observation:performobservation', $PAGE->context)) {
@@ -86,8 +87,12 @@ echo $OUTPUT->box_start();
 
 // Table of timeslots the user has been assigned.
 echo $OUTPUT->heading(get_string('assignedtimeslots', 'observation'), 3);
-echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table($observation->id, $pageurl,
-\mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_OBSERVER_ASSIGNED, $USER->id);
+echo \mod_observation\table\timeslots\timeslots_display::assigned_timeslots_table(
+    $observation->id,
+    $pageurl,
+    \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_OBSERVER_ASSIGNED,
+    $USER->id
+);
 
 echo $OUTPUT->box_end();
 

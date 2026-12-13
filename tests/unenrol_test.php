@@ -29,7 +29,6 @@ use advanced_testcase;
  * @covers \mod_observation\timeslot_manager
  */
 final class unenrol_test extends advanced_testcase {
-
     /** @var object observation instance */
     private $instance;
 

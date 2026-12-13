@@ -34,7 +34,6 @@ namespace mod_observation\table\viewpoints;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class viewpoints_display {
-
     /**
      * Creates a table that displays all the observation points for a given observation
      * @param int $observationid ID of the observation instance to get the observation points from.

@@ -34,7 +34,6 @@ namespace mod_observation\table\viewsessions;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class viewsessions_display {
-
     /**
      * Creates a table that displays all the observation sessions for a given observation
      * @param int $observationid ID of the observation instance to get the observation sesssions from.

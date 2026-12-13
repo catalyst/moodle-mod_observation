@@ -23,14 +23,14 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 global $DB;
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $slotid = optional_param('slotid', null, PARAM_INT); // Time slot ID.
 $action = optional_param('action', null, PARAM_TEXT); // Action.
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -62,7 +62,8 @@ if (!empty($action) && !empty($slotid)) {
                 'invalidqueryparam',
                 'error',
                 null,
-                ['expected' => "'edit','delete','kick'", 'actual' => $action]);
+                ['expected' => "'edit','delete','kick'", 'actual' => $action]
+            );
     }
 
     // Redirect back to this page but without params after running action to avoid weird errors if user refreshes page.
@@ -72,7 +73,7 @@ if (!empty($action) && !empty($slotid)) {
 // Render page.
 $pageurl = new moodle_url('/mod/observation/timeslots.php', ['id' => $id]);
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('editingtimeslots', 'observation'), 2);
@@ -99,8 +100,11 @@ echo $OUTPUT->container_end();
 // Time Slot Viewer (Table).
 echo $OUTPUT->heading(get_string('currenttimeslots', 'observation'), 3);
 
-echo \mod_observation\table\timeslots\timeslots_display::timeslots_table($observation->id, $pageurl,
-\mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_EDITING);
+echo \mod_observation\table\timeslots\timeslots_display::timeslots_table(
+    $observation->id,
+    $pageurl,
+    \mod_observation\table\timeslots\timeslots_display::DISPLAY_MODE_EDITING
+);
 
 // Moodle footer.
 echo $OUTPUT->footer();

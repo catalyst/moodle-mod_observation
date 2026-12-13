@@ -34,7 +34,6 @@ namespace mod_observation\task;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_notifications extends \core\task\scheduled_task {
-
     /**
      * Returns name of task
      * @return string name of task

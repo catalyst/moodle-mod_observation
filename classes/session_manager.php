@@ -38,7 +38,6 @@ require_once($CFG->libdir . '/gradelib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class session_manager {
-
     /**
      * @var int Session has been completed at least once.
      */
@@ -108,8 +107,12 @@ class session_manager {
         self::check_session_exists($sessionid);
         global $DB;
 
-        $sessiondata = $DB->get_record('observation_sessions', ['id' => $sessionid],
-            'obs_id, ex_comment, state, observer_id, observee_id', MUST_EXIST);
+        $sessiondata = $DB->get_record(
+            'observation_sessions',
+            ['id' => $sessionid],
+            'obs_id, ex_comment, state, observer_id, observee_id',
+            MUST_EXIST
+        );
 
         return [
             'obid' => $sessiondata->obs_id,
@@ -146,7 +149,7 @@ class session_manager {
         self::check_session_exists($sessionid);
         $sessiondata = self::get_session_data($sessionid);
         $pointsandresponses = $sessiondata['data'];
-        $incompletepoints = array_filter($pointsandresponses, function($point) {
+        $incompletepoints = array_filter($pointsandresponses, function ($point) {
             return $point->response_id === null;
         });
         return $incompletepoints;
@@ -226,7 +229,7 @@ class session_manager {
             $nameslist = json_encode($incompletenames);
 
             $error = get_string('sessionincomplete', 'observation', count($incompletepoints));
-            $error = $error."\n".$nameslist;
+            $error = $error . "\n" . $nameslist;
 
             return $error;
         }
@@ -269,7 +272,7 @@ class session_manager {
 
         $sessioninfo = self::get_session_info($sessionid);
         $obid = $sessioninfo['obid'];
-        list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
+        [$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($obid);
 
         $params = [
             'gradetype' => 1,

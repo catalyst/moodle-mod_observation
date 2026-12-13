@@ -34,7 +34,6 @@ namespace mod_observation\table\notifications;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notifications_display {
-
     /**
      * Creates a table that displays all the observation notifications for a users timeslot registration
      * @param int $observationid ID of the observation instance to get the observation time slots and notifications from.

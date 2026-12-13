@@ -27,7 +27,6 @@
  * Structure step to restore one observation activity
  */
 class restore_observation_activity_structure_step extends restore_activity_structure_step {
-
     /**
      * Define structure of restore
      */
@@ -43,8 +42,10 @@ class restore_observation_activity_structure_step extends restore_activity_struc
 
         if ($userinfo || PHPUNIT_TEST) {
             $paths[] = new restore_path_element('timeslot', '/activity/observation/timeslots/timeslot');
-            $paths[] = new restore_path_element('notification',
-                '/activity/observation/timeslots/timeslot/notifications/notification');
+            $paths[] = new restore_path_element(
+                'notification',
+                '/activity/observation/timeslots/timeslot/notifications/notification'
+            );
             $paths[] = new restore_path_element('session', '/activity/observation/sessions/session');
             $paths[] = new restore_path_element('response', '/activity/observation/sessions/session/responses/response');
         }

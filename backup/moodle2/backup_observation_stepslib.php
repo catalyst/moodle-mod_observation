@@ -27,7 +27,6 @@
  * Structure step to backup one observation activity
  */
 class backup_observation_activity_structure_step extends backup_activity_structure_step {
-
     /**
      * Define structure of backup
      */

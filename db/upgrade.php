@@ -33,7 +33,6 @@ function xmldb_observation_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2021052523) {
-
         // Define table observation_notifications to be created.
         $table = new xmldb_table('observation_notifications');
 
@@ -88,8 +87,10 @@ function xmldb_observation_upgrade($oldversion) {
                 $sessionid = (int)$file->itemid;
 
                 // Get the response  that this file is for.
-                $pointresponse = $DB->get_record('observation_point_responses',
-                    ['obs_pt_id' => $pointid, 'obs_ses_id' => $sessionid]);
+                $pointresponse = $DB->get_record(
+                    'observation_point_responses',
+                    ['obs_pt_id' => $pointid, 'obs_ses_id' => $sessionid]
+                );
                 $newfileitemid = $pointresponse->id;
 
                 // Move to the new file area and record using response ID as the 'item' id.

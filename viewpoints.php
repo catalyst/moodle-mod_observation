@@ -23,13 +23,13 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../config.php');
+require_once(__DIR__ . '/../../config.php');
 
 $id = required_param('id', PARAM_INT); // Observation instance ID.
 $pointid = optional_param('pointid', null, PARAM_INT); // Observation point ID.
 $action = optional_param('action', null, PARAM_TEXT); // Action.
 
-list($observation, $course, $cm) = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
+[$observation, $course, $cm] = \mod_observation\observation_manager::get_observation_course_cm_from_obid($id);
 
 // Check permissions.
 require_login($course, true, $cm);
@@ -65,7 +65,8 @@ if (!empty($action) && !empty($pointid)) {
                 'invalidqueryparam',
                 'error',
                 null,
-                ['expected' => "'edit','delete','moveup' or 'movedown'", 'actual' => $action]);
+                ['expected' => "'edit','delete','moveup' or 'movedown'", 'actual' => $action]
+            );
     }
 
     // Redirect back to this page but without params after running action to avoid weird errors if user refreshes page.
@@ -75,7 +76,7 @@ if (!empty($action) && !empty($pointid)) {
 // Render page.
 $pageurl = new moodle_url('/mod/observation/viewpoints.php', ['id' => $id]);
 $PAGE->set_url($pageurl);
-$PAGE->set_title($course->shortname.': '.$observation->name);
+$PAGE->set_title($course->shortname . ': ' . $observation->name);
 $PAGE->set_heading($course->fullname);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('editingobservationpoints', 'observation'), 2);

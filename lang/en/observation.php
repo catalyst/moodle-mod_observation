@@ -136,7 +136,7 @@ $string['observee_email'] = 'Observee email';
 $string['observee_fullname'] = 'Observee name';
 $string['observeename'] = 'Observee name';
 $string['observer'] = 'Observer';
-$string['observer_email'] = 'Observer Email';
+$string['observer_email'] = 'Observer email';
 $string['observer_fullname'] = 'Observer name';
 $string['observer_id'] = 'Observer';
 $string['openeditor'] = 'Open editor';
@@ -230,9 +230,6 @@ $string['timeslots'] = 'Timeslots';
 $string['timeslotsettings'] = 'Timeslot Settings';
 $string['timeslotsetup'] = 'Timeslot setup';
 $string['title'] = 'Title';
-$string['observer'] = 'Observer';
-$string['observer_email'] = 'Observer email';
-$string['observationsessions'] = 'Observation sessions';
 $string['toomanynotifications'] = 'Could not create notification, the maximum number of notifications for this user has been reached.';
 $string['tuesday'] = 'Tuesday';
 $string['unenrol'] = 'Unenrol';
@@ -244,14 +241,5 @@ $string['upcomingtimeslots'] = 'Upcoming timeslots';
 $string['useinterval'] = 'Create multiple timeslots using intervals';
 $string['viewsignup'] = 'View time slot signup';
 $string['viewsummary'] = 'View summary';
-$string['observer_fullname'] = 'Observer name';
-$string['observer_email'] = 'Observer email';
-$string['timeslots'] = 'Timeslots';
-$string['createnew'] = 'Create new';
-$string['observationpoints'] = 'Observation points';
 $string['wednesday'] = 'Wednesday';
 $string['yourtimeslot'] = 'Your time slot';
-
-
-
-

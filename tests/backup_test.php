@@ -91,8 +91,11 @@ final class backup_test extends advanced_testcase {
         $restoredtimeslots = \mod_observation\timeslot_manager::get_time_slots($newcminfo->instance);
 
         // Pick an attribute to confirm correct restore, as IDs will be different.
-        $this->assertEquals(array_column($originaltimeslots, 'start_time'),
-            array_column($restoredtimeslots, 'start_time'), "\$canonicalize = true");
+        $this->assertEquals(
+            array_column($originaltimeslots, 'start_time'),
+            array_column($restoredtimeslots, 'start_time'),
+            "\$canonicalize = true"
+        );
         $this->assertEquals(1, count($restoredtimeslots));
 
         // Ensure observation points were restored.
@@ -100,8 +103,11 @@ final class backup_test extends advanced_testcase {
         $restoredpoints = \mod_observation\observation_manager::get_observation_points($newcminfo->instance);
 
         // Pick an attribute to confirm correct restore, as IDs will be different.
-        $this->assertEquals(array_column($originalpoints, 'title'), array_column($restoredpoints, 'title'),
-            "\$canonicalize = true");
+        $this->assertEquals(
+            array_column($originalpoints, 'title'),
+            array_column($restoredpoints, 'title'),
+            "\$canonicalize = true"
+        );
         $this->assertEquals(1, count($restoredpoints));
 
         // Ensure sessions were restored.
@@ -109,8 +115,11 @@ final class backup_test extends advanced_testcase {
         $restoredsessions = \mod_observation\session_manager::get_sessions($newcminfo->instance);
 
         // Pick an attribute to confirm correct restore, as IDs will be different.
-        $this->assertEquals(array_column($originalsessions, 'start_time'), array_column($restoredsessions, 'start_time'),
-            "\$canonicalize = true");
+        $this->assertEquals(
+            array_column($originalsessions, 'start_time'),
+            array_column($restoredsessions, 'start_time'),
+            "\$canonicalize = true"
+        );
         $this->assertEquals(1, count($restoredsessions));
 
         // Ensure responses were restored.
@@ -118,19 +127,29 @@ final class backup_test extends advanced_testcase {
         $restoredresponses = \mod_observation\session_manager::get_session_data(array_values($restoredsessions)[0]->id);
 
         // Ensure timeslots were restored.
-        $this->assertEquals(array_column(array_values($originalresponses['data']), 'response'),
-            array_column(array_values($restoredresponses['data']), 'response'), "\$canonicalize = true");
+        $this->assertEquals(
+            array_column(array_values($originalresponses['data']), 'response'),
+            array_column(array_values($restoredresponses['data']), 'response'),
+            "\$canonicalize = true"
+        );
         $this->assertEquals(1, count($originalresponses['data']));
 
         // Ensure timeslot notifications were restored.
-        $originalnotifications = $DB->get_records('observation_notifications',
-            ['timeslot_id' => array_column($originaltimeslots, 'id')[0]]);
-        $restorednotifications = $DB->get_records('observation_notifications',
-            ['timeslot_id' => array_column($restoredtimeslots, 'id')[0]]);
+        $originalnotifications = $DB->get_records(
+            'observation_notifications',
+            ['timeslot_id' => array_column($originaltimeslots, 'id')[0]]
+        );
+        $restorednotifications = $DB->get_records(
+            'observation_notifications',
+            ['timeslot_id' => array_column($restoredtimeslots, 'id')[0]]
+        );
 
         // Ensure timeslots were restored properly.
-        $this->assertEquals(array_column($originalnotifications, 'time_before'),
-            array_column($restorednotifications, 'time_before'), "\$canonicalize = true");
+        $this->assertEquals(
+            array_column($originalnotifications, 'time_before'),
+            array_column($restorednotifications, 'time_before'),
+            "\$canonicalize = true"
+        );
         $this->assertEquals(1, count($originalnotifications));
         $this->assertEquals(1, count($restorednotifications));
     }

@@ -24,6 +24,7 @@
  */
 
 namespace mod_observation\privacy;
+
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
@@ -39,9 +40,8 @@ use core_privacy\local\request\writer;
  */
 class provider implements
     \core_privacy\local\metadata\provider,
-    \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
-
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     /**
      * Returns meta data about this system.
      *
@@ -70,7 +70,7 @@ class provider implements
 
         $collection->add_database_table(
             'observation_point_responses',
-             [
+            [
                 'grade_given' => 'privacy:metadata:observation_point_responses:grade_given',
                 'response' => 'privacy:metadata:observation_point_responses:response',
                 'ex_comment' => 'privacy:metadata:observation_point_responses:ex_comment',
@@ -82,7 +82,7 @@ class provider implements
 
         $collection->add_database_table(
             'observation_timeslots',
-             [
+            [
                 'observer_id' => 'privacy:metadata:observation_timeslots:observer_id',
                 'observee_id' => 'privacy:metadata:observation_timeslots:observee_id',
                 'start_time' => 'privacy:metadata:observation_timeslots:start_time',
@@ -93,7 +93,7 @@ class provider implements
 
         $collection->add_database_table(
             'observation_sessions',
-             [
+            [
                 'observer_id' => 'privacy:metadata:observation_sessions:observer_id',
                 'observee_id' => 'privacy:metadata:observation_sessions:observee_id',
                 'state' => 'privacy:metadata:observation_sessions:state',
