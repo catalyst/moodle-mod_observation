@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2024052802;
-$plugin->release   = 2024052802;
+$plugin->version   = 2024052803;
+$plugin->release   = 2024052803;
 $plugin->requires  = 2022041900;
 $plugin->component = 'mod_observation';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->supported = [400, 405];
+$plugin->supported = [400, 503];
